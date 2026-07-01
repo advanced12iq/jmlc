@@ -1,0 +1,17 @@
+llm:
+  provider: openai
+  model: openai/gpt-5.4-nano
+  timeout: 120
+budget:
+  max_iterations: 5
+  max_wall_seconds: 600
+evaluator: catboost
+evaluator_mode: fast
+k_folds: 5
+seeds: [0]
+eval_timeout_seconds: 120
+feature_flags:
+  use_fast_proxy: false
+langfuse:
+  enabled: true
+  tags: ["autoresearch", "phase=0", "exp=E0.3"]

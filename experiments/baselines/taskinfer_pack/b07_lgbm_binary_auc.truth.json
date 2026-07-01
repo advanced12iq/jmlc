@@ -1,0 +1,6 @@
+{
+  "task_type": "binary_classification",
+  "metric": "roc_auc",
+  "target_direction": "maximize",
+  "n_classes": 2
+}

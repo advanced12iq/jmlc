@@ -1,0 +1,6 @@
+{
+  "task_type": "regression",
+  "metric": "rmse",
+  "target_direction": "minimize",
+  "n_classes": null
+}

@@ -1,0 +1,71 @@
+# Phase 6 — qualitative-quality validation of the improve operator overhaul.
+# Tests: sibling-prompt rewrite + identity-retry guard + improve-temperature=0.7
+# + default beam(2)+aggressive-ensemble config.
+#
+# Compared to phase_3..5 yamls this file:
+#   - keeps policy=beam, beam_k=2 (qualitative survey winner);
+#   - uses ensemble_period=3 / min_for_ensemble=2 / ensemble_top_n=2 (aggressive
+#     stacking — biggest source of deep candidates);
+#   - keeps enable_modular=false (modular decomposition trivializes most modules);
+#   - 15 iterations + 3000s wall budget so the ensemble operator actually triggers.
+
+llm:
+  provider: openai
+  model: openai/gpt-5.4-nano
+  timeout: 120
+  temperature: 0.3   # improve operator overrides to 0.7 via .bind()
+
+budget:
+  max_iterations: 15
+  max_wall_seconds: 3000
+
+evaluator: catboost
+evaluator_mode: full
+k_folds: 5
+seeds: [0, 1, 2]
+eval_timeout_seconds: 300
+
+# Keep new candidates out of results/E5.1-* (those are the pre-change reference).
+artifact_dir: experiments/results/phase_6
+
+operators:
+  enable_debug: true
+  enable_ensemble: true
+  ensemble_period: 3
+  min_for_ensemble: 2
+  ensemble_top_n: 2
+  max_debug_streak: 3
+  enable_calibrate: true
+  enable_modular: false
+  enable_hpo: false       # off — HPO destabilised improve in earlier sweeps
+
+search:
+  policy: beam
+  beam_k: 2
+  ucb_c: 1.4142135
+
+evaluator_dual:
+  K_pending: 5
+  fast_threshold_percentile: 0.5
+
+memory:
+  extract_every_n_iter: 3
+  top_k_per_prompt: 5
+  last_n_traces_for_extractor: 10
+  last_n_codes_for_extractor: 3
+  soft_delete_after_stale_iters: 10
+  soft_delete_conf_threshold: 0.3
+  wisdom_path: null
+  share_to_wisdom: false
+
+feature_flags:
+  use_fast_proxy: false
+  use_dual_mode: false
+  use_knowledge: false       # default OFF; ablation arms flip this
+  use_wisdom: false
+  use_sibling_history: true  # under-test: new sibling formatting + identity-retry
+  use_hpo: false
+
+langfuse:
+  enabled: true
+  tags: ["autoresearch", "phase=6", "qualitative"]

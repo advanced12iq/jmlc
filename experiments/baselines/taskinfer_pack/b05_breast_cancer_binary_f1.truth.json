@@ -1,0 +1,6 @@
+{
+  "task_type": "binary_classification",
+  "metric": "f1",
+  "target_direction": "maximize",
+  "n_classes": 2
+}

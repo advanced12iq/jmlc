@@ -1,0 +1,41 @@
+llm:
+  provider: openai
+  model: openai/gpt-5.4-nano
+  timeout: 120
+  # improve operator overrides this to 0.7 via .bind(); other operators stay at 0.3.
+  temperature: 0.3
+
+budget:
+  max_iterations: 5
+  max_wall_seconds: 1800
+
+evaluator: catboost
+evaluator_mode: full
+k_folds: 5
+seeds: [0, 1, 2, 3, 4]
+eval_timeout_seconds: 300
+
+# Qualitative-survey defaults: beam(k=2) keeps two divergent parents alive so the
+# ensemble operator (aggressive: period=3, min=2, top_n=2) reliably produces
+# stacking pipelines. Modular decomposition disabled — it scatters changes and
+# makes most modules trivial.
+search:
+  policy: beam
+  beam_k: 2
+
+operators:
+  enable_debug: true
+  enable_ensemble: true
+  ensemble_period: 3
+  min_for_ensemble: 2
+  ensemble_top_n: 2
+  enable_modular: false
+  enable_calibrate: true
+  enable_hpo: true
+
+feature_flags:
+  use_fast_proxy: false
+
+langfuse:
+  enabled: true
+  tags: ["autoresearch", "phase=0"]

@@ -1,0 +1,6 @@
+{
+  "task_type": "multiclass_classification",
+  "metric": "accuracy",
+  "target_direction": "maximize",
+  "n_classes": 3
+}
