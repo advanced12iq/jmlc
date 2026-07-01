@@ -1,0 +1,85 @@
+[project]
+name = "autoresearch"
+version = "0.1.0"
+description = "Autoresearch agent — Phase 0 infrastructure: LangGraph subgraph with task inference + linear Improve loop."
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langgraph-checkpoint-sqlite>=1.0.0",
+    "langchain>=0.2.0",
+    "langchain-core>=0.2.0",
+    "langchain-openai>=0.1.0",
+    "langchain-gigachat>=0.3.0",
+    "langchain-community>=0.2.0",
+    "langfuse>=3.0.0,<5.0.0",
+    "pydantic>=2.6.0",
+    "pyyaml>=6.0",
+    "httpx>=0.27.0",
+    "pandas>=2.0.0",
+    "pyarrow>=14.0.0",
+    "scikit-learn>=1.3.0",
+    "scipy>=1.11.0",
+    "catboost>=1.2.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-timeout>=2.2.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.6.0",
+    "mypy>=1.10.0",
+    "pre-commit>=3.7.0",
+    "types-PyYAML>=6.0.0",
+    "types-requests>=2.31.0",
+    # sberbank-housing preprocessing
+    "polars>=0.20.0",
+    "kaggle>=1.6.0",
+    "openpyxl>=3.1.0",
+]
+# Eval sandbox service (docker/sandbox.Dockerfile uses a slimmer pinned list).
+sandbox = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "lightgbm>=4.0.0",
+    "xgboost>=2.0.0",
+]
+# Streamlit UI + LangGraph SDK client (the frontend talks to the backend over HTTP).
+frontend = [
+    "streamlit>=1.32",
+    "streamlit-agraph>=0.0.45",
+    "langgraph-sdk>=0.1.40",
+]
+# Backend langgraph-dev server.
+server = [
+    "langgraph-cli[inmem]>=0.1.55",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+timeout = 120
+
+[tool.setuptools.packages.find]
+include = ["autoresearch*", "schemas*"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+follow_imports = "silent"
+# Pragmatic: the codebase is partially typed. Check the core packages only.
+files = ["autoresearch", "schemas"]
+exclude = "(^|/)(experiments|datasets|tests|phase_validators)(/|$)"
+
+[tool.coverage.run]
+source = ["autoresearch", "schemas"]
+omit = [
+    "*/tests/*",
+    "autoresearch/observability/phase_validators/*",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false

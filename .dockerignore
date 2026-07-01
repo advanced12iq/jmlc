@@ -1,0 +1,34 @@
+.git
+.gitignore
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+
+# Local run artifacts (not needed in images)
+outputs
+outputs_ui
+outputs_e2e
+outputs_test
+runs_test
+experiments/results
+catboost_info
+*.sqlite
+
+# Large/raw dataset scratch
+datasets/**/tmp
+datasets/uploads
+
+# Broken / legacy dependency file
+requirements.txt
+uv.lock
+
+# Editor / OS
+.vscode
+.idea
+.DS_Store
+
+# Plans / scratch
+*.md.original

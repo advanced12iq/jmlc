@@ -1,0 +1,30 @@
+line-length = 100
+target-version = "py311"
+
+extend-exclude = [
+    ".venv",
+    "datasets",
+    "experiments/baselines",
+    "outputs",
+    "outputs_ui",
+    "outputs_e2e",
+    "outputs_test",
+    "runs_test",
+    "catboost_info",
+]
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+# E501 (line length) is enforced by the formatter, not the linter, to avoid noise.
+# B905/B007/F841: stylistic/legacy patterns in existing code — left untouched to
+# keep the ruff adoption a safe, mechanical diff (no logic changes).
+ignore = ["E501", "B008", "B905", "B007", "F841"]
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"scripts/run.py" = ["E402"]
+"demo/**" = ["E402"]
+"tests/**" = ["E402", "F401", "B011"]
+"autoresearch/tests/**" = ["E402", "F401"]
+"frontend/**" = ["E402"]
+"tools/**" = ["E402"]
