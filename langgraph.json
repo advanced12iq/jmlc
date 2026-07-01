@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "autoresearch": "./autoresearch/graph/server.py:make_graph"
+  },
+  "env": ".env"
+}
